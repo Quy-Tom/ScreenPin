@@ -86,16 +86,16 @@ Current version: 1.0.0
 
 ### Main Window
 
-![Main Window](docs/screenshots/main-window.png)
+![Main Window](ScreenPin.Desktop/docs/screenshots/main-window.png)
 
 ### Source Picker
 
-![Live Pin](docs/screenshots/source-picker.png)
+![Live Pin](ScreenPin.Desktop/docs/screenshots/source-picker.png)
 
 ### System Tray
 
-![Live Pin](docs/screenshots/system-tray.png)
+![Live Pin](ScreenPin.Desktop/docs/screenshots/system-tray.png)
 
 ### Settings
 
-![Settings](docs/screenshots/settings.png)
+![Settings](ScreenPin.Desktop/docs/screenshots/settings.png)
