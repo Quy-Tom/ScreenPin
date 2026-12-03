@@ -1,0 +1,84 @@
+﻿<Window x:Class="ScreenPin.Views.PinWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ScreenPin"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        SizeToContent="Manual"
+        MinWidth="80"
+        MinHeight="60"
+        Topmost="True"
+        ShowInTaskbar="False"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="Manual"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown"
+        ShowActivated="False"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome
+        CaptionHeight="0"
+        ResizeBorderThickness="6"
+        GlassFrameThickness="0"
+        CornerRadius="0"
+        UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+    
+    <Window.ContextMenu>
+        <ContextMenu>
+
+            <MenuItem Header="Always on top"
+                      IsCheckable="True"
+                      IsChecked="True"
+                      Click="Topmost_Click"/>
+            <MenuItem
+                      x:Name="AspectRatioMenuItem"
+                      Header="Lock aspect ratio"
+                      IsCheckable="True"
+                      IsChecked="True"
+                      Click="AspectRatio_Click"/>
+            <MenuItem x:Name="ClickThroughMenuItem"
+                      Header="Click-through"
+                      IsCheckable="True"
+                      IsChecked="False"
+                      Click="ClickThrough_Click"/>
+
+            <Separator/>
+
+            <MenuItem Header="Opacity">
+                <MenuItem Header="100%" Tag="100"
+                          Click="Opacity_Click"/>
+                <MenuItem Header="80%" Tag="80"
+                          Click="Opacity_Click"/>
+                <MenuItem Header="60%" Tag="60"
+                          Click="Opacity_Click"/>
+                <MenuItem Header="40%" Tag="40"
+                          Click="Opacity_Click"/>
+                <MenuItem Header="20%" Tag="20"
+                          Click="Opacity_Click"/>
+            </MenuItem>
+
+            <Separator/>
+
+            <MenuItem Header="Copy image"
+                      Click="CopyImage_Click"/>
+
+            <MenuItem Header="Reset size"
+                      Click="ResetSize_Click"/>
+
+            <Separator/>
+
+            <MenuItem Header="Close"
+                      Click="Close_Click"/>
+
+        </ContextMenu>
+    </Window.ContextMenu>
+    
+
+    <Grid>
+        <Image x:Name="PinnedImage"
+               Stretch="Fill"/>
+    </Grid>
+
+</Window>

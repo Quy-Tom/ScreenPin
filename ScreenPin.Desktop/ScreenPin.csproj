@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+	<TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+	<UseWindowsForms>true</UseWindowsForms>
+	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	<ApplicationManifest>app.manifest</ApplicationManifest>
+	<ApplicationIcon>Assets\ScreenPin.ico</ApplicationIcon>
+	<AssemblyName>ScreenPin</AssemblyName>
+	<Product>ScreenPin</Product>
+	<Title>ScreenPin</Title>
+	<Description>Pin anything on your screen.</Description>
+	<Authors>Quy-Tom</Authors>
+	<Version>1.0.0</Version>
+	<AssemblyVersion>1.0.0.0</AssemblyVersion>
+	<FileVersion>1.0.0.0</FileVersion>
+	<Copyright>Copyright © 2026 ScreenPin</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+    <PackageReference Include="Vortice.DirectComposition" Version="3.8.3" />
+    <PackageReference Include="Vortice.DXGI" Version="3.8.3" />
+	<Resource Include="Assets\ScreenPin.ico"/>
+	<Resource Include="Assets\ScreenPin.png"/>
+  </ItemGroup>
+
+</Project>
