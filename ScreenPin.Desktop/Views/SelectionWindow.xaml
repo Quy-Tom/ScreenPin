@@ -1,4 +1,4 @@
-﻿<Window x:Class="ScreenPin.Views.SelectionWindow"
+<Window x:Class="ScreenPin.Views.SelectionWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Select Region"
@@ -7,11 +7,12 @@
         ResizeMode="NoResize"
         WindowStartupLocation="Manual"
         AllowsTransparency="True"
-        Background="Transparent"
+        Background="#01000000"
         ShowInTaskbar="False"
         Topmost="True"
         SizeToContent="Manual"
         Cursor="Cross"
+        ForceCursor="True"
         FontFamily="Segoe UI"
         KeyDown="Window_KeyDown">
 
