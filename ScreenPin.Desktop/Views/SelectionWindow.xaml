@@ -29,7 +29,7 @@
 
             <!-- Dark overlay -->
 
-            <Path Fill="#80000000"
+            <Path Fill="#8064748B"
                   IsHitTestVisible="False">
 
                 <Path.Data>
