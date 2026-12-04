@@ -27,8 +27,6 @@ public sealed class BrowserCaptureServer : IAsyncDisposable
         BrowserCapturePacket.HeaderSize +
         BrowserCapturePacket.MaxPayloadSize;
 
-    private readonly string _allowedOrigin;
-
     private readonly SemaphoreSlim _sessionSlots =
         new(8, 8);
 
@@ -67,17 +65,23 @@ public sealed class BrowserCaptureServer : IAsyncDisposable
         return token;
     }
 
-    public BrowserCaptureServer(string extensionId)
+    private static bool IsChromeExtensionOrigin(string origin)
     {
-        if (string.IsNullOrWhiteSpace(extensionId))
+        const string prefix = "chrome-extension://";
+
+        if (!origin.StartsWith(prefix, StringComparison.Ordinal) ||
+            origin.Length != prefix.Length + 32)
         {
-            throw new ArgumentException(
-                "Extension ID is required.",
-                nameof(extensionId));
+            return false;
         }
 
-        _allowedOrigin =
-            $"chrome-extension://{extensionId}";
+        foreach (char c in origin.AsSpan(prefix.Length))
+        {
+            if (c < 'a' || c > 'p')
+                return false;
+        }
+
+        return true;
     }
 
     public async Task StartAsync()
@@ -139,10 +143,7 @@ public sealed class BrowserCaptureServer : IAsyncDisposable
         var origin =
             context.Request.Headers.Origin.ToString();
 
-        if (!string.Equals(
-                origin,
-                _allowedOrigin,
-                StringComparison.Ordinal))
+        if (!IsChromeExtensionOrigin(origin))
         {
             context.Response.StatusCode = 403;
             return;
