@@ -22,7 +22,7 @@ public partial class MainWindow : Window
 
     private bool _isExiting;
 
-    private BrowserCaptureServer? _browserCaptureServer;
+    private BrowserCaptureServer? _browserCaptureServer; 
 
     public MainWindow()
     {
@@ -499,9 +499,7 @@ public partial class MainWindow : Window
         if (_browserCaptureServer != null)
             return;
 
-        var server = new BrowserCaptureServer(
-            "kldhkenephjnbgkajcankjokjdmobmec"
-        );
+        var server = new BrowserCaptureServer();
 
         try
         {
