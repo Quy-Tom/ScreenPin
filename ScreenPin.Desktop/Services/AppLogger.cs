@@ -13,15 +13,37 @@ public static class AppLogger
     private static readonly Dictionary<string, DateTimeOffset> LastWritten = new();
     private static readonly TimeSpan RepeatInterval = TimeSpan.FromMinutes(1);
 
+    [System.Diagnostics.Conditional("DEBUG")]
+    public static void Info(string location, string message)
+    {
+        Write(location, message, false);
+    }
+
     public static void Error(string location, Exception exception)
+    {
+        try
+        {
+            string exceptionText = exception.ToString();
+            if (exceptionText.Length > 8000)
+                exceptionText = exceptionText[..8000] + " [truncated]";
+            string loggerStack = Environment.StackTrace;
+            if (loggerStack.Length > 8000)
+                loggerStack = loggerStack[..8000] + " [truncated]";
+            Write(location, exceptionText + Environment.NewLine +
+                "Logger stack:" + Environment.NewLine + loggerStack, true);
+        }
+        catch { }
+    }
+
+    private static void Write(string location, string message, bool throttle)
     {
         try
         {
             lock (Sync)
             {
                 DateTimeOffset now = DateTimeOffset.UtcNow;
-                string key = $"{location}|{exception.GetType().FullName}|{exception.HResult}|{exception.Message}";
-                if (LastWritten.TryGetValue(key, out var last) &&
+                string key = location + "|" + message;
+                if (throttle && LastWritten.TryGetValue(key, out var last) &&
                     now - last < RepeatInterval)
                     return;
 
@@ -30,14 +52,7 @@ public static class AppLogger
                     "ScreenPin", "Logs");
                 Directory.CreateDirectory(directory);
                 string current = Path.Combine(directory, "screenpin.log");
-                string exceptionText = exception.ToString();
-                if (exceptionText.Length > 8000)
-                    exceptionText = exceptionText[..8000] + " [truncated]";
-                string loggerStack = Environment.StackTrace;
-                if (loggerStack.Length > 8000)
-                    loggerStack = loggerStack[..8000] + " [truncated]";
-                string entry = $"{DateTimeOffset.Now:O} [{location}] {exceptionText}" +
-                    $"{Environment.NewLine}Logger stack:{Environment.NewLine}{loggerStack}{Environment.NewLine}";
+                string entry = $"{DateTimeOffset.Now:O} [{location}] {message}{Environment.NewLine}";
                 long entryBytes = Encoding.UTF8.GetByteCount(entry);
 
                 if (File.Exists(current) &&
@@ -55,9 +70,12 @@ public static class AppLogger
                 }
 
                 File.AppendAllText(current, entry, Encoding.UTF8);
-                if (LastWritten.Count >= 128)
-                    LastWritten.Clear();
-                LastWritten[key] = now;
+                if (throttle)
+                {
+                    if (LastWritten.Count >= 128)
+                        LastWritten.Clear();
+                    LastWritten[key] = now;
+                }
             }
         }
         catch

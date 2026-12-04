@@ -25,8 +25,10 @@
     <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
     <PackageReference Include="Vortice.DirectComposition" Version="3.8.3" />
     <PackageReference Include="Vortice.DXGI" Version="3.8.3" />
-	<Resource Include="Assets\ScreenPin.ico"/>
-	<Resource Include="Assets\ScreenPin.png"/>
+    <PackageReference Include="Vortice.MediaFoundation" Version="3.8.3" />
+	<Resource Include="Assets\ScreenPin.ico" />
+	<Resource Include="Assets\ScreenPin.png" />
+	<FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
 </Project>

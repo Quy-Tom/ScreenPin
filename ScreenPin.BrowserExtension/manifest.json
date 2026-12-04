@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "ScreenPin Browser Capture",
+  "version": "1.0.0",
+  "description": "Browser tab capture for ScreenPin Desktop",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "storage",
+    "offscreen"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Capture this tab"
+  }
+}

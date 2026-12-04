@@ -1,4 +1,4 @@
-﻿<Window x:Class="ScreenPin.Views.SettingsWindow"
+<Window x:Class="ScreenPin.Views.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:ScreenPin.Controls"
@@ -244,6 +244,32 @@
 
                     </StackPanel>
 
+                </Border>
+
+                <!-- Browser Integration -->
+                <Border Style="{StaticResource SectionCard}">
+                    <StackPanel>
+                        <TextBlock Text="Browser Integration"
+                                   Style="{StaticResource SectionTitle}"/>
+                        <TextBlock Text="Pairing key" Margin="0,0,0,8"/>
+                        <TextBox x:Name="BrowserPairingKeyText"
+                                 IsReadOnly="True" Height="34"
+                                 VerticalContentAlignment="Center"
+                                 FontFamily="Consolas" FontSize="12"
+                                 Text="••••••••••••••••••••••••"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button x:Name="TogglePairingKeyButton"
+                                    Content="Show key" Click="TogglePairingKey_Click"
+                                    Margin="0,0,8,0"/>
+                            <Button Content="Copy key" Click="CopyPairingKey_Click"
+                                    Background="#2563EB" BorderBrush="#2563EB"
+                                    Foreground="White"/>
+                        </StackPanel>
+                        <TextBlock x:Name="BrowserPairingFeedback"
+                                   Text="Pairing is only required on your first connection."
+                                   FontSize="12" Foreground="#6B7280"
+                                   TextWrapping="Wrap" Margin="0,10,0,0"/>
+                    </StackPanel>
                 </Border>
 
                 <!-- Keyboard shortcuts -->
