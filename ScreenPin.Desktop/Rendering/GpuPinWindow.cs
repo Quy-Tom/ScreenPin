@@ -1,4 +1,4 @@
-﻿using ScreenPin.Services;
+using ScreenPin.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -79,6 +79,9 @@ public sealed class GpuPinWindow : IDisposable
         
     public bool IsHidden { get; private set; }
 
+    public event Action? Closed;
+    public event Action? VisibilityChanged;
+
     private DispatcherTimer? _copyTimeoutTimer;
 
     public bool IsClickThrough
@@ -135,6 +138,36 @@ public sealed class GpuPinWindow : IDisposable
 
     public double AspectRatio =>
         (double)Region.Width / Region.Height;
+
+    public GpuPinWindow(Int32Rect region)
+    {
+        if (region.Width <= 0 ||
+            region.Height <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(region));
+        }
+
+        Region = region;
+
+        try
+        {
+            InitializeWindow();
+
+            InitializeRenderer();
+
+            _activePins.Add(this);
+        }
+        catch (Exception ex)
+        {
+            AppLogger.Error(
+                "GpuPinWindow.BrowserInitialize", ex);
+
+            Dispose();
+
+            throw;
+        }
+    }
 
     public GpuPinWindow(
         CaptureSessionManager.CaptureLease lease,
@@ -516,6 +549,11 @@ public sealed class GpuPinWindow : IDisposable
             _source = null;
         }
 
+        Closed?.Invoke();
+
+        Closed = null;
+        VisibilityChanged = null;
+
         System.Diagnostics.Debug.WriteLine(
             $"[GPU Pin] Disposed. " +
             $"Active pins: {ActivePinCount}");
@@ -887,6 +925,8 @@ public sealed class GpuPinWindow : IDisposable
             IsHidden = true;
         }
 
+        VisibilityChanged?.Invoke();
+
     }
 
     public void SetAspectRatioLocked(bool locked)
@@ -896,5 +936,21 @@ public sealed class GpuPinWindow : IDisposable
 
         IsAspectRatioLocked = locked;
 
+    }
+    public void SubmitFrame(
+    ID3D11Texture2D texture)
+    {
+        if (_disposed ||
+            IsHidden ||
+            _renderer == null)
+        {
+            return;
+        }
+
+        _source!.Dispatcher.VerifyAccess();
+
+        OnGpuFrameReceived(
+            texture,
+            Region);
     }
 }

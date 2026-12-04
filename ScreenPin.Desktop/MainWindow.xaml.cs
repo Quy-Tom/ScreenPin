@@ -22,6 +22,8 @@ public partial class MainWindow : Window
 
     private bool _isExiting;
 
+    private BrowserCaptureServer? _browserCaptureServer;
+
     public MainWindow()
     {
         InitializeComponent();
@@ -107,7 +109,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private void ExitApplication()
+    private async void ExitApplication()
     {
         if (_isExiting)
             return;
@@ -116,7 +118,18 @@ public partial class MainWindow : Window
 
         CloseAllPins();
 
-        Application.Current.Shutdown();
+        try
+        {
+            await StopBrowserCaptureServerAsync();
+        }
+        catch (Exception ex)
+        {
+            AppLogger.Error("MainWindow.StopBrowserCaptureServer", ex);
+        }
+        finally
+        {
+            Application.Current.Shutdown();
+        }
     }
 
     #endregion
@@ -474,9 +487,59 @@ public partial class MainWindow : Window
     {
         Loaded -= MainWindow_Loaded;
 
+        StartBrowserCaptureServerAsync();
+
         if (App.IsStartupLaunch || SettingsService.Instance.Current.StartMinimized)
         {
             Hide();
+        }
+    }
+    private async Task StartBrowserCaptureServerAsync()
+    {
+        if (_browserCaptureServer != null)
+            return;
+
+        var server = new BrowserCaptureServer(
+            "kldhkenephjnbgkajcankjokjdmobmec"
+        );
+
+        try
+        {
+#if DEBUG
+            BrowserGpuDiagnostics.Run();
+#endif
+
+            await server.StartAsync();
+
+            _browserCaptureServer = server;
+
+#if DEBUG
+            System.Diagnostics.Debug.WriteLine(
+                $"[BrowserCapture] Pairing token: " +
+                server.PairingToken);
+#endif
+        }
+        catch (Exception ex)
+        {
+            await server.DisposeAsync();
+
+            System.Diagnostics.Debug.WriteLine(ex);
+
+            System.Windows.MessageBox.Show(
+                ex.Message,
+                "Browser Capture Server");
+        }
+    }
+
+    private async Task StopBrowserCaptureServerAsync()
+    {
+        var server = _browserCaptureServer;
+
+        _browserCaptureServer = null;
+
+        if (server != null)
+        {
+            await server.DisposeAsync();
         }
     }
 }
